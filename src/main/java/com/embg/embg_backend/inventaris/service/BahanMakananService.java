@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.embg.embg_backend.inventaris.service;
 
 import com.embg.embg_backend.inventaris.model.BahanMakanan;
@@ -30,5 +26,17 @@ public class BahanMakananService {
             return Optional.of(repository.save(bahan));
         }
         return Optional.empty();
+    }
+
+    public BahanMakanan tambahBahan(BahanMakanan bahan) {
+        return repository.save(bahan);
+    }
+
+    public boolean hapusBahan(Integer id) {
+        if (repository.existsById(id)) {
+            repository.deleteById(id);
+            return true;
+        }
+        return false;
     }
 }
